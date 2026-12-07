@@ -7,16 +7,21 @@ and reviewed the simulation and analysis code, and filed the addenda Harley
 approved. A separate AI assistant independently reproduced the analysis and
 five from-scratch re-simulations in December 2026.
 
-This folder is the code, pre-registration chain, summary results, and
-reproduction scripts for the Society Womb / The Crack Stage 2 observer test.
+This folder is the code, pre-registration chain, summary results,
+reproduction scripts, and the March 2026 paper for the Society Womb / The
+Crack Stage 2 observer test.
 It accompanies the LessWrong draft in `docs/lesswrong_draft.md`.
 
 **License:** MIT (see `LICENSE`).
 
+## Paper
+
+`paper/BT-11_Paper_March_2026.pdf`
+
 ## What is not in this folder
 
-The ~388 raw run pickles (about 4 MB each, roughly 1.6 GB in total) are
-available separately [link to data host]. You can check the included
+The raw saved runs (~1.6 GB of pickles) are not in this repo and are
+available on request. You can check the included
 `results/phase_5_analysis_20261016_051648.json` and `repro/phase_5_repro.json`
 without them. Re-running the analysis script or the bit-identical
 re-simulations requires the pickle pack.
@@ -31,6 +36,7 @@ Also excluded, on purpose:
 ## Layout
 
 ```
+paper/         March 2026 paper
 docs/          LessWrong draft, independent review, Sep 25 notes, design docs, pre-reg + 13 addenda
 code/sim/      Locked v37.4 simulation, hooks, observer.py, and tests
 code/sim/pre_phase1_lock/   The same files before the last two patches, so the lock can be re-derived
