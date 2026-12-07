@@ -160,3 +160,7 @@ release.
 ## Contact
 
 Harley Robinson · [@HarleysMind](https://x.com/HarleysMind)
+
+## Demo
+
+[Chromatic Eigenvector](demo/eigenvector/) is an interactive demo of the BT-11 eigenvector.
