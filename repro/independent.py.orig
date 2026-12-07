@@ -1,0 +1,52 @@
+import json, math, statistics as st, sys
+sys.path.insert(0,'.')
+from load import load
+r=json.load(open('phase_5_repro.json'))
+decl=r['primary_metric']['declared_seeds']; rv=r['reactive_valid_seeds']
+def bi(d,base):
+    return sum(max(0.0,s['actual_burn_rate']-base) for s in d['channel_snapshots'])
+arms=['hot','yoked','reactive','matched','no_obs']
+data={}
+for s in decl:
+    data[s]={}
+    for a in arms:
+        d=load(s,a); data[s][a]={'raw':bi(d,0.0),'exc':bi(d,0.08)}
+        if a=='hot':
+            sn=d['channel_snapshots']
+            # adult coherent records
+            data[s]['adult_coh']=sum(1 for x in sn if x['observer_coherent'] and x['stage']=='ADULT')
+            ad=[x for x in sn if x['stage']=='ADULT' and x['observer_coherent']]
+            data[s]['floor_frac']=(sum(1 for x in ad if x['actual_burn_rate']<=0.0200001)/len(ad)) if ad else None
+            # clones: agent 0 vs 1 burn traces
+            t={}
+            for x in sn: t.setdefault(x['agent_id'],[]).append(x['actual_burn_rate'])
+            data[s]['clone01']=max(abs(p-q) for p,q in zip(t[0],t[1]))
+            data[s]['clone23']=max(abs(p-q) for p,q in zip(t[2],t[3]))
+json.dump(data,open('per_seed_independent.json','w'),indent=1)
+def summ(vals,label):
+    n=len(vals); m=st.mean(vals); sd=st.stdev(vals); se=sd/math.sqrt(n)
+    from scipy import stats
+    t95=stats.t.ppf(0.975,n-1); t90=stats.t.ppf(0.95,n-1)
+    T=101.85
+    ci_z=(m-1.96*se,m+1.96*se); ci_t=(m-t95*se,m+t95*se); ci90=(m-t90*se,m+t90*se)
+    def v(ci):
+        lo,hi=ci
+        if lo>T: return 'ABOVE'
+        if hi<-T: return 'BELOW'
+        if lo>-T and hi<T: return 'WITHIN'
+        return 'STRADDLES'
+    print(f'{label:38s} n={n:2d} mean={m:9.2f} sd={sd:8.2f} z95=[{ci_z[0]:8.2f},{ci_z[1]:8.2f}] {v(ci_z):9s} t95=[{ci_t[0]:8.2f},{ci_t[1]:8.2f}] {v(ci_t):9s} t90 {v(ci90)}  d=m/339.49={m/339.49:+.3f}')
+for metric in ['raw','exc']:
+    print('=== metric',metric, '(raw = phase_5 code baseline 0.0; exc = pre-reg baseline 0.08)')
+    for sub,label in [(decl,'declared'),(rv,'reactive_valid')]:
+        for b in ['yoked','reactive','matched','no_obs']:
+            summ([data[s]['hot'][metric]-data[s][b][metric] for s in sub], f'{label} hot-{b}')
+    act=[s for s in rv if data[s]['hot']['raw']!=data[s]['no_obs']['raw']]
+    for b in ['yoked','reactive','matched']:
+        summ([data[s]['hot'][metric]-data[s][b][metric] for s in act], f'act(hot!=no_obs) hot-{b}')
+print('zero hv seeds (raw):',[s for s in rv if data[s]['hot']['raw']-data[s]['yoked']['raw']==0])
+print('hot==no_obs seeds among declared:',[s for s in decl if data[s]['hot']['raw']==data[s]['no_obs']['raw']])
+print('adult_coh==0 seeds:',[s for s in decl if data[s]['adult_coh']==0])
+fl=[data[s]['floor_frac'] for s in decl if data[s]['floor_frac'] is not None]
+print('floor frac among adult coherent records: median',st.median(fl),'min',min(fl), 'n seeds',len(fl))
+print('max clone diff',max(max(data[s]['clone01'],data[s]['clone23']) for s in decl))

@@ -1,0 +1,52 @@
+{
+  "schema_version": "mde_report_v1_2026-10-15",
+  "generated_at": "2026-10-15T17:39:37",
+  "pre_reg_reference": "eleventh addendum \u00a71 (MDE under registered primary-metric rule)",
+  "regime_sha_python_text_lf": "77b0097d95d61b8d5430b870a45889477e5006fc5443600aa6233456e8387f87",
+  "stage_1_pooled_sd": 339.49,
+  "primary_threshold_locked": 101.85,
+  "z_95": 1.96,
+  "n_paired": 40,
+  "mde_upper_bound_using_stage_1_sd": 207.059,
+  "mde_scenarios_by_hypothesized_paired_sd": [
+    {
+      "assumed_paired_sd": 339.49,
+      "mde_for_supported_verdict": 207.06
+    },
+    {
+      "assumed_paired_sd": 200.0,
+      "mde_for_supported_verdict": 163.83
+    },
+    {
+      "assumed_paired_sd": 150.0,
+      "mde_for_supported_verdict": 148.34
+    },
+    {
+      "assumed_paired_sd": 100.0,
+      "mde_for_supported_verdict": 132.84
+    },
+    {
+      "assumed_paired_sd": 75.0,
+      "mde_for_supported_verdict": 125.09
+    },
+    {
+      "assumed_paired_sd": 50.0,
+      "mde_for_supported_verdict": 117.35
+    },
+    {
+      "assumed_paired_sd": 30.0,
+      "mde_for_supported_verdict": 111.15
+    }
+  ],
+  "verdict_rule_rephrased": "ABOVE_THRESHOLD: paired-difference mean > MDE (where MDE depends on actual paired SD which we cannot compute pre-Phase-5). Upper bound MDE = 207 units using Stage 1 pooled SD.",
+  "three_outcome_classes": {
+    "SUPPORTED": "CI entirely outside \u00b1101.85 (requires true effect > MDE given actual paired SD)",
+    "EQUIVALENCE_via_TOST": "CI entirely inside \u00b1101.85 (small effect OR small SD concentrating CI in band). Architecture-claim REJECTED-as-equivalent.",
+    "INCONCLUSIVE": "CI straddles \u00b1101.85 threshold (large paired SD + mid-range effect)"
+  },
+  "non_pre_reg_exterior_context": {
+    "seed_22_regression_delta": -60.65,
+    "note": "Exterior sample only. If pool effects cluster near seed 22's magnitude, EQUIVALENCE_via_TOST is the likely verdict."
+  },
+  "pre_phase_5_discipline": "This report uses only Stage 1 calibration SD (committed pre-reg artifact). No Stage 2 arm outcomes consulted. Actual paired SD on burn_integral differences will be computed by phase_5_analysis.py from Phase 3-4 output."
+}
